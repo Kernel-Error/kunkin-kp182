@@ -1,0 +1,5 @@
+# Kunkin KP182 serial mod: isolated DSD TECH SH-U09C3 (FTDI FT232RNL) built into the load.
+# Matched by the adapter's USB serial (filled in by install-udev.sh, not stored in the project).
+# Runs after 70-ft232rl.rules, whose VID:PID match would otherwise also claim this adapter:
+# remove that symlink again and add /dev/kp182. ModemManager must not probe the TX line.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="@SERIAL@", SYMLINK-="ft232rl", SYMLINK+="kp182", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"

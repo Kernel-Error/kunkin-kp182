@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# local material, not part of the repo
+captures/
+photos/
+BLOG-*.md
+91dpYeWWPPL.pdf
+docs/KP184_Protocol_vendor.*
