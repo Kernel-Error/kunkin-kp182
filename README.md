@@ -8,7 +8,9 @@ right pads, the KP182 speaks the KP184 protocol.
 This repo has a small Python tool to read, log and control such a modded KP182 from Linux.
 It also has a protocol description verified on a real unit (`docs/PROTOCOL.md`).
 
-> **Warning:** the mod means opening a mains-powered device and voids the warranty. Use an
+> **Warning:** the mod means opening a mains-powered device and voids the warranty. The
+> KP182's logic ground has continuity to the **DC input minus** (measured). A non-isolated
+> USB-UART adapter would therefore tie the device under test to your PC's ground. Use an
 > isolated adapter, and connect only GND, TX and RX. On the tested SH-U09C3 the VCC pin is an
 > *output*: wired to the KP182's 3.3 V rail it powered the KP182 controller from USB.
 > Everything here is tested on exactly one unit (board `ELOAD_MAIN 20220222 VER:06`, boot

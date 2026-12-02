@@ -95,3 +95,8 @@ Not read yet (vendor sheet): 0x0104 series/parallel, 0x010C SHORT, 0x0124 "VA me
   switches itself off within ~1 s once the terminal voltage under load drops below the end
   voltage, as the manual describes. The device's mAs counter kept counting across runs (it is
   only cleared by "Clear" / writing 0x0148).
+- Battery test counters 2026-12-02: the device's 0x0301 capacity/energy (mAs/mWs) agreed with the host
+  trapezoid integration to 0.07 % (0.5914 vs. 0.5918 Ah over 81 min at 0.44 A).
+- The device BATT cut-off switched the load off once at 3.69 V (under load, 10 s sampling).
+  Presumably a short dip below the end voltage caused by an intermittent battery contact
+  (inference). The device reacts to short dips that a slow host poll does not see.
